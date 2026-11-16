@@ -2,7 +2,12 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
+import FinanceInfo from "./components/FinancdInfo";
+// import LoanHero from "./components/LoanHero";
+// import FinanceServices from "./components/FinanceServices";
+// import FinanceSlider from "./components/FinaceSlider";
+import WhatsAppButton from "./components/WhatsAppButton";
+import Chatbot from "./components/Chatbot";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,7 +36,13 @@ export default function RootLayout({ children }) {
         <main>
           {children}
         </main>
-          <Footer />
+        {/* <LoanHero /> */}
+        {/* <FinanceServices /> */}
+        {/* <FinanceSlider /> */}
+        {/* <FinanceInfo /> */}
+        <Footer /> 
+        <WhatsAppButton />
+        <Chatbot />
       </body>
     </html>
   );

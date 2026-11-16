@@ -2,8 +2,11 @@
 
 import { useState, useEffect } from "react";
 import { saveCustomer } from "../action/serveraction";
+import { useRouter } from "next/navigation";
+// import { revalidatePath } from "next/cache";
 
 export default function AddCustomer() {
+  const router = useRouter();
   const [form, setForm] = useState({
     fullName: "",
     date: new Date().toISOString().split("T")[0],
@@ -72,6 +75,11 @@ export default function AddCustomer() {
       console.log(result.message);
 
       sessionStorage.removeItem("customerForm");
+      // revalidatePath('/')
+      router.push("/");
+
+      // router.refresh();
+
 
       setForm({
         fullName: "",
@@ -298,9 +306,9 @@ export default function AddCustomer() {
                       key={rate}
                       type="button"
                       onClick={() => selectInterest(String(rate))}
-                      className={`flex w-full items-center justify-center gap-2 rounded-xl border-2 py-3 transition-all duration-200 ${selected
-                        ? "border-[#f59e0b] bg-[#f59e0b] text-[#021d3a] shadow-md"
-                        : "border-slate-200 bg-slate-50 text-[#021d3a] hover:border-[#f59e0b] hover:bg-[#fffbeb]"
+                      className={`flex w-full items-center justify-center gap-2 rounded-xl py-3 transition-all duration-200 ${selected
+                        ? "bg-gradient-to-r from-[#f59e0b] to-[#d97706] text-[#021d3a] shadow-md"
+                        : "border-slate-200 bg-slate-50 text-[#021d3a]"
                         }`}
                     >
                       <span className="text-xl font-extrabold">
