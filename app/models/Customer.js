@@ -52,7 +52,27 @@ const customerSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+
+    payments: [
+      {
+        amount: {
+          type: Number,
+          required: true,
+          min: 0.01,
+        },
+        paymentDate: {
+          type: Date,
+          required: true,
+          default: Date.now,
+        },
+        month: {
+          type: String,
+          required: true,
+        }
+      }
+    ],
   },
+
   {
     timestamps: true,
   }
